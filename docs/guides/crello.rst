@@ -3,14 +3,32 @@ Using Crello
 
 Crello is a dataset of layered graphic design templates. The ``Crello`` adapter converts each template into a gd-renderer design as you access it, so you can work with individual elements or process a whole dataset split.
 
+.. warning::
+
+   We **strongly recommend** :doc:`installing patched Skia <patched-skia>` for Crello designs. Standard Skia rounds fractional line heights to whole pixels. In multiline text, the rounding error accumulates and can shift the last lines out of place, affecting both the rendered design and text overflow measurements.
+
+   Installing the ``crello`` extra alone does not install patched Skia.
+
 Install the adapter
 -------------------
 
-The following command installs the optional dependencies for the `Crello v5 dataset <https://huggingface.co/datasets/cyberagent/crello/tree/5.0.0>`__.
+The ``crello`` extra includes the dependencies for the `Crello v5 dataset <https://huggingface.co/datasets/cyberagent/crello/tree/5.0.0>`__. In a uv project, you can add it with ``uv add "gd-renderer[crello]"``. In an active virtual environment, the installation command depends on your package manager.
 
-.. code-block:: bash
+.. tab-set::
 
-   python -m pip install "gd-renderer[crello]"
+   .. tab-item:: uv
+      :sync: uv
+
+      .. code-block:: bash
+
+         uv pip install "gd-renderer[crello]"
+
+   .. tab-item:: pip
+      :sync: pip
+
+      .. code-block:: bash
+
+         python -m pip install "gd-renderer[crello]"
 
 The first dataset request can download several gigabytes, even for a small slice. Review the `dataset terms <https://huggingface.co/datasets/cyberagent/crello#licensing-information>`__ before working with the designs.
 
@@ -51,7 +69,7 @@ The renderer uses its general text layout settings by default. The ``TextLayoutO
    design = dataset[0]
    renderer.render(design, max_size=1080).save("first.png")
 
-Fractional line heights require :doc:`patched Skia <patched-skia>`. The command-line option ``--crello`` applies the same layout preset to a saved design, as in ``gd-render design.json -o design.png --crello``.
+The command-line option ``--crello`` applies the same layout preset to a saved design, as in ``gd-render design.json -o design.png --crello``.
 
 Render and measure a split
 --------------------------

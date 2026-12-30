@@ -4,11 +4,32 @@ Contributing
 Set up your environment
 -----------------------
 
-The development environment starts with the :doc:`standard installation </installation>` or a :doc:`patched Skia build </guides/patched-skia>`. An editable installation makes local changes available immediately. The commands below assume that the environment is active and the current directory is the repository root.
+An editable installation makes changes to the Python source available immediately. After checking the :doc:`system requirements </installation>`, you can clone the repository and create a development environment in its root directory.
 
 .. code-block:: bash
 
-   python -m pip install -e '.[crello]' pytest build
+   git clone https://github.com/JulianGuerreiro/gd-renderer.git
+   cd gd-renderer
+
+.. tab-set::
+
+   .. tab-item:: uv
+      :sync: uv
+
+      .. code-block:: bash
+
+         uv venv --python 3.12 --seed
+         source .venv/bin/activate
+         uv pip install -e '.[crello]' pytest build
+
+   .. tab-item:: pip
+      :sync: pip
+
+      .. code-block:: bash
+
+         python3.12 -m venv .venv
+         source .venv/bin/activate
+         python -m pip install -e '.[crello]' pytest build
 
 Run the tests
 -------------

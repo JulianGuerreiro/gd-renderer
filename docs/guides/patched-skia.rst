@@ -8,12 +8,29 @@ Install a prebuilt wheel
 
 The `prebuilt wheels <https://github.com/JulianGuerreiro/gd-renderer/releases/tag/skia-144.1-gd.1>`__ support CPython 3.12, 3.13 and 3.14 on macOS 11 or later (Apple Silicon) and Linux x86-64 (glibc 2.28 or later). Linux also requires system EGL, available on Ubuntu as ``libegl1``.
 
-The same command works in a new environment or one where gd-renderer is already installed. Specifying the exact version replaces standard Skia even when pip considers it up to date.
+In an active virtual environment, the same command works for a fresh installation or an upgrade from standard Skia. The exact version selects the patched wheel.
+
+.. include:: /skia-wheel.inc
+
+.. _skia-uv-project:
+
+Installing in a uv project
+--------------------------
+
+To make the patched wheels available whenever uv resolves the project dependencies, the project's ``pyproject.toml`` needs the following setting under ``[tool.uv]``.
+
+.. code-block:: toml
+
+   [tool.uv]
+   find-links = ["https://julianguerreiro.github.io/gd-renderer/wheels/"]
+
+The following command records the patched version alongside gd-renderer in the project dependencies.
 
 .. code-block:: bash
 
-   python -m pip install gd-renderer "skia-python==144.1+gd.1" \
-     --find-links https://julianguerreiro.github.io/gd-renderer/wheels/
+   uv add gd-renderer "skia-python==144.1+gd.1"
+
+Verify the installation in the project environment with ``uv run gd-render --check``.
 
 Verify the installation
 -----------------------

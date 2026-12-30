@@ -1,84 +1,115 @@
 Installation
 ============
 
+gd-renderer is available on `PyPI <https://pypi.org/project/gd-renderer/>`__. The standard installation uses Skia from PyPI and works well for designs with single-line text or no text.
+
 .. warning::
 
-   Faithful rendering of designs with fractional line heights requires a patched Skia build. Standard Skia rounds each line height to a whole pixel, so text can drift out of position over several lines. Prebuilt wheels are available for Linux x86-64 and Apple Silicon. See :doc:`/guides/patched-skia`.
+   For designs with **multiline text**, we strongly recommend `installing patched Skia <Improved text layout_>`_. Standard Skia rounds fractional line heights to whole pixels. The rounding error accumulates with each line, which can shift text out of alignment and affect overflow measurements.
 
-Prerequisites
--------------
+System requirements
+-------------------
 
-gd-renderer requires Python 3.12 or later.
+.. list-table::
+   :header-rows: 1
 
-**Ubuntu 24.04 (x86-64)**
+   * - Platform
+     - Requirements
+   * - Linux (x86-64)
+     - Python 3.12 or later, EGL and a system font
+   * - macOS (Apple Silicon)
+     - Python 3.12 or later
 
-On Ubuntu, the prerequisites are Python with virtual environment support, the EGL runtime and a system font.
+On Ubuntu 24.04, the following packages provide the system libraries and fonts.
 
 .. code-block:: bash
 
    sudo apt-get update
-   sudo apt-get install -y python3.12-venv libegl1 fonts-dejavu-core
+   sudo apt-get install -y libegl1 fonts-dejavu-core
 
-**macOS (Apple Silicon)**
+Installing gd-renderer
+----------------------
 
-Python 3.12 is available through the `macOS installer <https://www.python.org/downloads/macos/>`__ or Homebrew.
+The following commands create a virtual environment and install gd-renderer. In an existing `uv <https://docs.astral.sh/uv/>`__ project, a single ``uv add gd-renderer`` is enough.
 
-.. code-block:: bash
+.. tab-set::
 
-   brew install python@3.12
+   .. tab-item:: uv
+      :sync: uv
 
-Install from PyPI
------------------
+      .. code-block:: bash
 
-The following commands create a virtual environment and install the latest release from `PyPI <https://pypi.org/project/gd-renderer/>`__.
+         uv venv --python 3.12 --seed
+         source .venv/bin/activate
+         uv pip install gd-renderer
 
-.. code-block:: bash
+   .. tab-item:: pip
+      :sync: pip
 
-   python3.12 -m venv .venv
-   source .venv/bin/activate
-   python -m pip install gd-renderer
+      On Ubuntu 24.04, the ``python3.12-venv`` package provides virtual environment support. On macOS, Python 3.12 is available through `Homebrew <https://formulae.brew.sh/formula/python@3.12>`__ or the `Python installer <https://www.python.org/downloads/macos/>`__.
+
+      .. code-block:: bash
+
+         python3.12 -m venv .venv
+         source .venv/bin/activate
+         python -m pip install gd-renderer
 
 In a new terminal, ``source .venv/bin/activate`` reactivates the environment from the same directory.
 
-Verify the installation
------------------------
+Improved text layout
+--------------------
+
+The patched build preserves fractional line heights and provides exact line queries. Without these queries, line breaks and vertical overflow may be unknown for automatically wrapped text.
+
+Prebuilt wheels are available for CPython 3.12–3.14 on Linux x86-64 (glibc 2.28 or later) and macOS 11 or later (Apple Silicon).
+
+In an active virtual environment, the following command replaces standard Skia.
+
+.. include:: skia-wheel.inc
+
+For uv projects, see :ref:`skia-uv-project`. The :doc:`patched Skia guide </guides/patched-skia>` also illustrates how rounding affects text placement.
+
+Optional features
+-----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Feature
+     - Purpose
+   * - :doc:`Crello support </guides/crello>`
+     - Load designs and fonts from the Crello dataset.
+   * - :doc:`Native PNG acceleration </guides/native-acceleration>`
+     - Speed up PNG decoding and encoding during batch processing.
+
+Verifying the installation
+--------------------------
+
+The following command reports which features are active in your environment.
 
 .. code-block:: bash
 
    gd-render --check
 
-On a Mac with standard Skia, the output looks like this.
+In a uv project, the equivalent command is ``uv run gd-render --check``.
 
-.. code-block:: text
+.. list-table::
+   :header-rows: 1
 
-   gd-renderer 0.1.0
-   Python 3.12.7 (Darwin arm64)
-   skia-python 144.1
+   * - Diagnostic
+     - Standard
+     - With optional extensions
+   * - Line heights
+     - Rounded
+     - Fractional
+   * - Line queries
+     - Unavailable
+     - Available
+   * - PNG encoding
+     - Skia
+     - FPNGE
+   * - PNG decoding
+     - Skia
+     - Wuffs
 
-   Text layout
-     Line heights    Rounded (20 px for a 19.5 px line)
-     Line queries    Unavailable
-
-   PNG processing
-     Encoding        Skia
-     Decoding        Skia
-
-Rounded line heights and Skia PNG processing are the defaults. You can :doc:`render your first design </tutorial/designs>` with these defaults.
-
-Optional features
------------------
-
-* :doc:`/guides/crello` — The command ``python -m pip install "gd-renderer[crello]"`` installs the dependencies for loading Crello designs and fonts.
-* :doc:`Patched Skia </guides/patched-skia>` — Preserves fractional line heights and identifies the final line of automatically wrapped text for overflow measurements.
-* :doc:`/guides/native-acceleration` — Optional PNG codecs can speed up batch processing.
-
-Install from source
--------------------
-
-The repository includes the build scripts for patched Skia and the optional PNG codecs. To install the development version in an active virtual environment, you can clone the repository and install it locally.
-
-.. code-block:: bash
-
-   git clone https://github.com/JulianGuerreiro/gd-renderer.git
-   cd gd-renderer
-   python -m pip install .
+You can :doc:`render your first design </tutorial/designs>` with the standard installation. For an editable installation from source, see :doc:`/development`.

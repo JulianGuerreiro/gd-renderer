@@ -3,7 +3,7 @@
 from docutils import nodes
 
 project = "gd-renderer"
-extensions = ["sphinx.ext.autodoc", "sphinx.ext.autosummary", "sphinx.ext.napoleon"]
+extensions = ["sphinx_design", "sphinx.ext.autodoc", "sphinx.ext.autosummary", "sphinx.ext.napoleon"]
 templates_path = ["_templates"]
 html_theme = "furo"
 html_title = project

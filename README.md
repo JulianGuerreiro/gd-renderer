@@ -24,20 +24,26 @@ The Crello benchmarks show how [worker count affects rendering time](https://jul
 
 ## Installation
 
-gd-renderer is available on [PyPI](https://pypi.org/project/gd-renderer/) for Python 3.12 or later. The [installation guide](https://julianguerreiro.github.io/gd-renderer/installation.html) covers system dependencies and virtual environment setup.
+gd-renderer is available on [PyPI](https://pypi.org/project/gd-renderer/) and requires Python 3.12 or later.
+
+**In a [uv](https://docs.astral.sh/uv/) project**
+
+```bash
+uv add gd-renderer
+```
+
+**With pip**
 
 ```bash
 python -m pip install gd-renderer
 ```
 
-For [Crello](https://julianguerreiro.github.io/gd-renderer/guides/crello.html) support, use the following command instead.
+For Crello support, replace `gd-renderer` with `"gd-renderer[crello]"`.
 
-```bash
-python -m pip install "gd-renderer[crello]"
-```
+> [!IMPORTANT]
+> Standard Skia rounds fractional line heights and can leave line breaks and vertical overflow unknown for automatically wrapped text. For more accurate text layout and measurement, we provide [prebuilt patched Skia wheels](https://julianguerreiro.github.io/gd-renderer/guides/patched-skia.html) for Linux x86-64 and Apple Silicon Macs.
 
-> [!WARNING]
-> Standard Skia rounds fractional line heights to whole pixels. It can also leave line breaks and vertical overflow unknown for automatically wrapped text. For fractional line heights and exact line queries, see [Installing patched skia-python](https://julianguerreiro.github.io/gd-renderer/guides/patched-skia.html).
+The [installation guide](https://julianguerreiro.github.io/gd-renderer/installation.html) covers system requirements, virtual environments and optional features.
 
 ## Quick start
 
