@@ -46,7 +46,7 @@ if [[ ${1:-} == --decoder ]]; then
     if [[ "$target" == Linux-* ]] && pkg-config --exists libdeflate; then
         python native/prepare_wuffs_libdeflate.py "$source_dir/wuffs-v0.3.c" "$d/wuffs-v0.3.c"
         source_dir="$d"
-        flags+=(-pthread $(pkg-config --cflags libdeflate))
+        flags+=(-I native -pthread $(pkg-config --cflags libdeflate))
         libs+=($(pkg-config --libs libdeflate))
     fi
     cc -O3 "${flags[@]}" -I "$source_dir" native/wuffs_png_bridge.c ${libs[@]+"${libs[@]}"} -o "$d/wuffs.so"
