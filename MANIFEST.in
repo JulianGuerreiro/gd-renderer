@@ -2,6 +2,7 @@ include CITATION.cff
 recursive-include native *.py *.cc *.c *.h
 recursive-include docs *.rst *.png *.inc
 include docs/conf.py docs/requirements.txt
+include docs/_extra/wheels/index.html
 prune docs/_build
 prune docs/reference/generated
 recursive-include scripts *.py *.sh

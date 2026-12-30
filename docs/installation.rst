@@ -3,7 +3,7 @@ Installation
 
 .. warning::
 
-   Faithful rendering of designs with fractional line heights requires a patched Skia build. Standard Skia rounds each line height to a whole pixel, so text can drift out of position over several lines. Before installing gd-renderer, see :doc:`why this happens and how to build patched Skia on Linux </guides/patched-skia>`.
+   Faithful rendering of designs with fractional line heights requires a patched Skia build. Standard Skia rounds each line height to a whole pixel, so text can drift out of position over several lines. Prebuilt wheels are available for Linux x86-64 and Apple Silicon. See :doc:`/guides/patched-skia`.
 
 Prerequisites
 -------------

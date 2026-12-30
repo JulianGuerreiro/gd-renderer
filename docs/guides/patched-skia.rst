@@ -1,7 +1,35 @@
-Building patched skia-python
-============================
+Installing patched skia-python
+==============================
 
-Standard Skia rounds line heights to whole pixels. The rounding error accumulates with each line, which can move text out of alignment with other elements in a design. The patched build preserves fractional line heights.
+Standard Skia rounds line heights to whole pixels. The rounding error accumulates with each line, which can move text out of alignment. The patched build preserves fractional line heights and lets gd-renderer identify the final line after automatic wrapping.
+
+Install a prebuilt wheel
+------------------------
+
+The `prebuilt wheels <https://github.com/JulianGuerreiro/gd-renderer/releases/tag/skia-144.1-gd.1>`__ support CPython 3.12, 3.13 and 3.14 on macOS 11 or later (Apple Silicon) and Linux x86-64 (glibc 2.28 or later). Linux also requires system EGL, available on Ubuntu as ``libegl1``.
+
+The same command works in a new environment or one where gd-renderer is already installed. Specifying the exact version replaces standard Skia even when pip considers it up to date.
+
+.. code-block:: bash
+
+   python -m pip install gd-renderer "skia-python==144.1+gd.1" \
+     --find-links https://julianguerreiro.github.io/gd-renderer/wheels/
+
+Verify the installation
+-----------------------
+
+.. code-block:: bash
+
+   gd-render --check
+
+With both patches active, the **Text layout** section shows the following results.
+
+.. code-block:: text
+
+   Line heights    Fractional (19.5 px for a 19.5 px line)
+   Line queries    Available
+
+If you see ``Rounded`` or ``Unavailable``, check that the terminal is using the environment where you installed the wheel.
 
 Example
 -------
@@ -20,6 +48,13 @@ Each timetable row is 19.5 px tall, matching the line height of 13 px DejaVu San
           :alt: All twelve times align with their rows and South Pier is fully visible.
 
 Although both versions start at the same position, rounding on the left adds half a pixel per line. After 12 lines, the text block measures **240 px** and extends six pixels beyond the canvas. On the right, the **234 px** block fits exactly.
+
+What the patch changes
+----------------------
+
+The :download:`one-line patch </../patches/skia-144.1-line-height.patch>` removes a call to ``round`` in Skia’s ``InternalLineMetrics::height()``. The Python setting ``setApplyRoundingHack(False)`` affects line breaking and widths but leaves this calculation unchanged. This is why changing the Python setting alone cannot preserve fractional line heights.
+
+The :download:`Python bindings patch </../patches/skia-python-144.1-lines.patch>` exposes Skia’s line count and the line containing each character. This lets the renderer measure the ink on the final line after automatic wrapping.
 
 Build on Ubuntu 24.04 (x86-64)
 ------------------------------
@@ -44,35 +79,3 @@ In a fresh environment, installing the patched wheel before gd-renderer allows p
    python -m pip install .
 
 The :download:`build script </../scripts/build_skia_linux.sh>` checks out `skia-python v144.1 <https://github.com/skia-python/skia-python/tree/v144.1>`__, verifies the skia-python and Skia commits, applies both patches and installs the wheel.
-
-Verify the installation
------------------------
-
-The diagnostic command measures the height of a line set to 19.5 px.
-
-.. code-block:: bash
-
-   gd-render --check
-
-With the patched build, the **Text layout** section reports the exact height.
-
-.. code-block:: text
-
-   Line heights    Fractional (19.5 px for a 19.5 px line)
-   Line queries    Available
-
-If the check reports ``Rounded``, confirm that you activated ``.venv-patched`` and that the build script finished successfully. The command exits successfully for either build.
-
-The automated runtime test also checks for errors during interpreter shutdown.
-
-.. code-block:: bash
-
-   python -m pip install pytest
-   python -m pytest -q tests/test_skia_runtime.py
-
-What the patch changes
-----------------------
-
-The :download:`one-line patch </../patches/skia-144.1-line-height.patch>` removes a call to ``round`` in Skia’s ``InternalLineMetrics::height()``. The Python setting ``setApplyRoundingHack(False)`` affects line breaking and widths but leaves this calculation unchanged. This is why changing the Python setting alone cannot preserve fractional line heights.
-
-The :download:`Python bindings patch </../patches/skia-python-144.1-lines.patch>` exposes Skia’s line count and the line containing each character. This lets the renderer measure the ink on the final line after automatic wrapping. The runtime tests above check fractional heights and line queries separately.

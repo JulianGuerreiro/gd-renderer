@@ -37,7 +37,7 @@ python -m pip install "gd-renderer[crello]"
 ```
 
 > [!WARNING]
-> Standard Skia rounds fractional line heights to whole pixels. It can also leave line breaks and vertical overflow unknown for automatically wrapped text. For fractional line heights and exact line queries, see [Building patched skia-python](https://julianguerreiro.github.io/gd-renderer/guides/patched-skia.html).
+> Standard Skia rounds fractional line heights to whole pixels. It can also leave line breaks and vertical overflow unknown for automatically wrapped text. For fractional line heights and exact line queries, see [Installing patched skia-python](https://julianguerreiro.github.io/gd-renderer/guides/patched-skia.html).
 
 ## Quick start
 

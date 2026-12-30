@@ -5,7 +5,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-wheels/
+/wheels/
 
 # Local environments and caches
 .venv*/

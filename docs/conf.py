@@ -17,6 +17,7 @@ pygments_dark_style = "github-dark"
 html_logo = "images/bounds.png"
 html_favicon = "images/favicon.png"
 html_static_path = ["_static"]
+html_extra_path = ["_extra"]
 html_css_files = ["branding.css"]
 
 
