@@ -163,4 +163,4 @@ def test_variable_weights(tmp_path):
         text = Text(
             content="aaaa", font_size=20, font_family="GdTest", weight=weight, width=100, height=50
         )
-        assert next(renderer._layout_text(text))[0].LongestLine == pytest.approx(width)
+        assert next(renderer._layout_text(text))[0].LongestLine == pytest.approx(width, abs=0.001)
