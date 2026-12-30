@@ -1,0 +1,32 @@
+name: Patched Skia
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git patch ninja-build pkg-config libfontconfig1-dev libfreetype-dev libgl-dev libgles-dev libegl-dev libegl1 libexpat1-dev fonts-dejavu-core
+      - name: Build and test fractional line heights
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          bash scripts/build_skia_linux.sh
+          python -m pip install . pytest
+          python -m pytest -q tests/test_skia_runtime.py
+      - name: Run the full suite with Crello support
+        run: |
+          source .venv/bin/activate
+          python -m pip install ".[crello]"
+          python -m pytest -q

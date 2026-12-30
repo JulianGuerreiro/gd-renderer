@@ -1,0 +1,16 @@
+gd-renderer
+Copyright 2025-2026 Julian Jorge Andrade Guerreiro
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+gd-renderer originated from cr-renderer (https://github.com/CyberAgentAILab/cr-renderer),
+part of CyberAgent AI Lab's OpenCOLE project and licensed under the Apache
+License, Version 2.0. The implementation has since been substantially rewritten
+and extended. The image scaling helper and Crello font mappings derive from
+cr-renderer. Its document format and color parsing also informed this project.
+
+See THIRD_PARTY_NOTICES.md for the source patches and example photograph.
+
+The optional conversion script uses the font collection resources/fonts.pickle
+from the cyberagent/crello repository on the Hugging Face Hub. That file is
+not distributed with gd-renderer and remains subject to its own terms.

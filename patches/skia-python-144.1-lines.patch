@@ -1,0 +1,12 @@
+diff --git a/src/skia/Paragraph.cpp b/src/skia/Paragraph.cpp
+--- a/src/skia/Paragraph.cpp
++++ b/src/skia/Paragraph.cpp
+@@ -276,6 +276,8 @@
+     .def_property_readonly("AlphabeticBaseline", &Paragraph::getAlphabeticBaseline)
+     .def_property_readonly("IdeographicBaseline", &Paragraph::getIdeographicBaseline)
+     .def_property_readonly("LongestLine", &Paragraph::getLongestLine)
++    .def_property_readonly("LineCount", &Paragraph::lineNumber)
++    .def("getLineNumberAt", &Paragraph::getLineNumberAt)
+     .def_property_readonly("ExceedMaxLines", &Paragraph::didExceedMaxLines)
+     .def("layout",
+         py::overload_cast<SkScalar>(&Paragraph::layout),

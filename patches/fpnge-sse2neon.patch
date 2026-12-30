@@ -1,0 +1,15 @@
+--- a/fpnge.cc
++++ b/fpnge.cc
+@@ -46,11 +46,7 @@
+ #define PLATFORM_AMD64 1
+ #endif
+ 
+-#if defined(__AVX2__) || defined(__SSE4_1__)
+-#include <immintrin.h>
+-#else
+-#error Requires SSE4.1 support minimum
+-#endif
++#include "sse2neon.h"
+ 
+ #ifdef __AVX2__
+ #define FPNGE_COMPILE_AVX2 1

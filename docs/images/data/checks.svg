@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 338">
+<rect width="520" height="338" rx="12" fill="#f1f6f5"/>
+<g font-family="Arial,sans-serif" fill="#142f3d">
+<g font-weight="bold"><text x="22" y="36" text-anchor="start" font-size="22">Share of all designs</text></g>
+<text x="22" y="76" text-anchor="start" font-size="17">Text outside box</text>
+<text x="496" y="76" text-anchor="end" font-size="17">66.7%</text>
+<rect x="202" y="61" width="145.41" height="18" fill="#b44a32"/>
+<text x="22" y="116" text-anchor="start" font-size="17">Text ink overlap</text>
+<text x="496" y="116" text-anchor="end" font-size="17">6.0%</text>
+<rect x="202" y="101" width="13.15" height="18" fill="#b44a32"/>
+<text x="22" y="156" text-anchor="start" font-size="17">Invisible element</text>
+<text x="496" y="156" text-anchor="end" font-size="17">1.9%</text>
+<rect x="202" y="141" width="4.19" height="18" fill="#b44a32"/>
+<text x="22" y="196" text-anchor="start" font-size="17">Final line overflow</text>
+<text x="496" y="196" text-anchor="end" font-size="17">1.0%</text>
+<rect x="202" y="181" width="2.15" height="18" fill="#b44a32"/>
+<text x="22" y="236" text-anchor="start" font-size="17">Text off canvas</text>
+<text x="496" y="236" text-anchor="end" font-size="17">0.9%</text>
+<rect x="202" y="221" width="1.91" height="18" fill="#b44a32"/>
+<text x="22" y="276" text-anchor="start" font-size="17">Fully hidden</text>
+<text x="496" y="276" text-anchor="end" font-size="17">0.8%</text>
+<rect x="202" y="261" width="1.79" height="18" fill="#b44a32"/>
+<text x="22" y="316" text-anchor="start" font-size="17">Word overflow</text>
+<text x="496" y="316" text-anchor="end" font-size="17">0.1%</text>
+<rect x="202" y="301" width="0.12" height="18" fill="#b44a32"/>
+</g></svg>

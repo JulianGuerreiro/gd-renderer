@@ -1,0 +1,249 @@
+.sidebar-logo { width: 5rem; border-radius: 18%; }
+
+/* Article hierarchy */
+article h1 { font-size: clamp(2rem, 1.5rem + 1.25vw, 2.5rem); letter-spacing: -.025em; }
+article h2 { font-size: 1.625rem; margin-top: 2.25rem; letter-spacing: -.015em; }
+article h3 { font-size: 1.25rem; margin-top: 1.75rem; }
+article h4 { font-size: 1.0625rem; }
+
+/* Keep each illustration and its explanation together at any article width. */
+article[role=main] .measurement-example.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: center;
+    gap: 1rem clamp(1.25rem, 2vw, 2rem);
+    margin-block: 1.5rem;
+    padding: clamp(.875rem, 3%, 1.5rem);
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-background-border);
+    border-radius: .75rem;
+}
+.measurement-example img {
+    width: 100%;
+    max-width: 32.5rem;
+    justify-self: center;
+    border-radius: .5rem;
+}
+.measurement-details { min-width: 0; overflow-wrap: anywhere; }
+.measurement-details code .pre { white-space: normal; }
+.measurement-details > :first-child { margin-top: 0; }
+.measurement-details > :last-child { margin-bottom: 0; }
+
+/* Furo moves the navigation off screen at 63em. Above that breakpoint,
+   center the article with room for its 3em gutters and both 15em sidebars. */
+@media (width > 63em) {
+    .sidebar-drawer { width: max(15em, 50% - 600px - 3em); }
+    .main, .content { min-width: 0; }
+    .content { flex: 1; max-width: 1200px; }
+    .toc-drawer { flex-shrink: 0; }
+}
+
+table.timetable { width: 100%; max-width: 790px; table-layout: fixed; }
+table.timetable img { width: 100%; max-width: 384px; }
+
+/* Navigation */
+.sidebar-tree {
+    --sidebar-caption-space-above: .65rem;
+    --color-sidebar-link-text: var(--color-foreground-primary);
+    --color-sidebar-link-text--top-level: var(--color-foreground-primary);
+}
+.sidebar-tree .current-page > .reference {
+    color: var(--color-brand-content);
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    box-shadow: inset 3px 0 currentColor;
+}
+.sidebar-tree .reference:hover { color: var(--color-brand-content); }
+
+/* Keep the homepage title accessible without repeating the banner. */
+#gd-renderer > h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.home-banner { display: block; width: 100%; margin-top: 1rem; }
+.home-posters, .home-docs { display: grid; gap: 1.25rem; }
+.home-posters { margin-top: 1.75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-posters img { width: 100%; display: block; border-radius: .4rem; }
+.home-posters a:hover img { outline: 2px solid var(--color-brand-primary); }
+.home-posters p, .home-docs p { margin: .4rem 0 0; }
+.home-posters strong, .home-docs strong { font-size: 1.15rem; }
+.home-posters + .rubric { margin: 2rem 0 1rem; font-size: 1.5rem; }
+.home-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+article[role=main] .home-docs > div.docutils.container {
+    background: var(--color-background-secondary);
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+.home-docs p:first-child { margin-top: 0; }
+.home-docs a { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 40em) {
+    .home-posters, .home-docs { grid-template-columns: 1fr; }
+}
+
+/* Code examples */
+article .highlight {
+    box-shadow: inset 0 0 0 1px var(--color-background-border);
+    border-radius: .4rem;
+}
+article[role=main] .highlight pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-inline: clamp(.875rem, 2vw, 1.25rem);
+    line-height: 1.6;
+}
+
+article[role=main] div:has(+ .example-output),
+article[role=main] div:has(+ .example-output) .highlight,
+article[role=main] div:has(+ .example-output) pre { margin-bottom: 0; }
+article .example-output {
+    margin: .25rem 0 1rem;
+    padding: .7rem clamp(.875rem, 2vw, 1.25rem);
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-background-border);
+    border-radius: .4rem;
+}
+article .example-output .highlight,
+article[role=main] .example-output .highlight pre {
+    color: var(--color-foreground-primary);
+    background: transparent;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+article[role=main] .example-output .highlight pre {
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.design-step {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.25rem;
+    align-items: center;
+}
+.design-step > div { min-width: 0; }
+.design-step img { width: 100%; max-width: 800px; justify-self: center; }
+
+.invitation img { display: block; }
+.invitation img + img { width: 62.5%; margin-top: 1rem; }
+.type-comparison {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+.measure-pair, .type-comparison { margin-block: 1.5rem; }
+.measure-pair figure, .type-comparison figure { margin: 0; min-width: 0; }
+.measure-pair img, .type-comparison img { display: block; width: 100%; }
+
+article figcaption {
+    margin-top: .5rem;
+    color: var(--color-foreground-secondary);
+    font-size: .875rem;
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+article figcaption p { margin: 0; }
+article figcaption strong { color: var(--color-foreground-primary); }
+
+@media (max-width: 48em) {
+    .type-comparison { grid-template-columns: 1fr; max-width: 26rem; }
+}
+
+.measure-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+}
+
+.batch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+}
+.batch-grid img { width: 100%; }
+@media (max-width: 48em) {
+    .batch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Keep the illustrated timetable at its intrinsic width. */
+[role=main] .table-wrapper.container:not(.timetable) {
+    margin-block: 1.25rem;
+    padding: 0;
+}
+article table.docutils:not(.timetable) {
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+    font-size: 1rem;
+}
+article table.docutils:not(.timetable) :is(th, td) {
+    padding: .7rem .875rem;
+    vertical-align: top;
+    border-inline: 0;
+    border-bottom: 1px solid var(--color-background-border);
+}
+article table.docutils:not(.timetable) th {
+    background: var(--color-background-secondary);
+    font-weight: 650;
+    text-align: left;
+    vertical-align: bottom;
+    border-bottom-color: var(--color-foreground-border);
+}
+
+article table.docutils:not(.timetable) :is(th, td) > p:only-child { margin: 0; }
+
+/* Counts and rates follow the question or check in the first column. */
+article table.docutils.numeric :is(th, td) { padding-block: .5rem; }
+article table.docutils.numeric :is(th, td):not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#benchmark-results img { display: block; width: 100%; max-width: 780px; }
+
+/* API indexes pair each linked name with its summary. */
+article table.docutils.autosummary {
+    background: var(--color-background-secondary);
+}
+article table.docutils.autosummary td {
+    padding: .75rem 1rem;
+    vertical-align: baseline;
+}
+article table.docutils.autosummary tr:last-child td { border-bottom: 0; }
+article table.autosummary td:first-child { width: 15rem; }
+article table.autosummary td:first-child a code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+/* Use the available article width, including when both sidebars are open. */
+article .table-wrapper:not(.timetable) { container-type: inline-size; }
+@container (max-width: 40rem) {
+    article table.docutils:not(.timetable) :is(th, td) {
+        padding-inline: .5rem;
+        overflow-wrap: anywhere;
+    }
+    article table.docutils:not(.timetable) code .pre { white-space: normal; }
+    article table.definitions thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    article table.numeric th:nth-child(2):last-child { width: 42%; }
+    article table.docutils:is(.autosummary, .definitions),
+    article table:is(.autosummary, .definitions) :is(tbody, tr, td) { display: block; }
+    article table.docutils:is(.autosummary, .definitions) td:first-child {
+        width: auto;
+        padding: .75rem .875rem .125rem;
+        border-bottom: 0;
+    }
+    article table.docutils:is(.autosummary, .definitions) td:last-child { padding: 0 .875rem .75rem; }
+}

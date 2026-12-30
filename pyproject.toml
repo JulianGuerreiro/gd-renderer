@@ -1,0 +1,61 @@
+[project]
+name = "gd-renderer"
+version = "0.1.0"
+description = "A Python library for rendering and measuring graphic designs with Skia"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastjsonschema>=2.21.2",
+    "fonttools>=4.60.1",
+    "numpy>=2.3.4",
+    "skia-python==144.1",
+]
+
+[project.optional-dependencies]
+crello = [
+    "datasets>=4.3.0",
+    "huggingface-hub>=1.0.1",
+    "pillow>=12.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
+
+[project.urls]
+Repository = "https://github.com/JulianGuerreiro/gd-renderer"
+Documentation = "https://julianguerreiro.github.io/gd-renderer/"
+Installation = "https://julianguerreiro.github.io/gd-renderer/installation.html"
+
+[project.scripts]
+gd-render = "gd_renderer.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gd_renderer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["patched_skia: requires the patched Skia build"]
+
+[tool.setuptools.package-data]
+"gd_renderer.io" = ["design.schema.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"

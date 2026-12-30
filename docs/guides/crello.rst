@@ -1,0 +1,71 @@
+Using Crello
+============
+
+Crello is a dataset of layered graphic design templates. The ``Crello`` adapter converts each template into a gd-renderer design as you access it, so you can work with individual elements or process a whole dataset split.
+
+Install the adapter
+-------------------
+
+The following command installs the optional dependencies for the `Crello v5 dataset <https://huggingface.co/datasets/cyberagent/crello/tree/5.0.0>`__ from the repository root.
+
+.. code-block:: bash
+
+   python -m pip install '.[crello]'
+
+The first dataset request can download several gigabytes, even for a small slice. Review the `dataset terms <https://huggingface.co/datasets/cyberagent/crello#licensing-information>`__ before working with the designs.
+
+.. _crello-font-setup:
+
+Prepare the fonts
+-----------------
+
+The conversion script takes the downloaded `Crello v5 font archive <https://huggingface.co/datasets/cyberagent/crello/blob/5.0.0/resources/fonts.pickle>`__ and writes the converted fonts to a new directory. This step is only necessary once.
+
+.. warning::
+
+   Only convert pickle files from trusted sources, since loading them can execute code. The converter rejects global references but cannot guarantee that an arbitrary file is safe.
+
+.. code-block:: bash
+
+   python scripts/convert_crello_fonts.py /path/to/fonts.pickle ./crello-fonts
+
+The font files and ``crello-fonts.json`` must remain together. Check the font licenses before redistributing them.
+
+.. _layout-presets:
+
+Render a design
+---------------
+
+The renderer uses its general text layout settings by default. The ``TextLayoutOptions.crello()`` preset adjusts line wrapping, letter spacing and alignment to approximate the original layout. Some designs may still look different.
+
+.. code-block:: python
+
+   from gd_renderer.datasets import Crello, load_crello_fonts
+   from gd_renderer.rendering import Renderer, TextLayoutOptions
+
+   dataset = Crello(split="validation")
+   renderer = Renderer(
+       fonts=load_crello_fonts("./crello-fonts"),
+       text_layout=TextLayoutOptions.crello(),
+   )
+   design = dataset[0]
+   renderer.render(design, max_size=1080).save("first.png")
+
+Fractional line heights require :doc:`patched Skia <patched-skia>`. The command-line option ``--crello`` applies the same layout preset to a saved design, as in ``gd-render design.json -o design.png --crello``.
+
+Render and measure a split
+--------------------------
+
+For the first four records, the example limits previews to 512 px but measures each design at native resolution to preserve fine strokes. Replacing ``sample`` with ``dataset`` in both calls processes the entire split.
+
+.. code-block:: python
+
+   from gd_renderer.measure import measure_dataset
+   from gd_renderer.rendering import BatchRenderer
+
+   sample = Crello(split="validation[:4]")
+   BatchRenderer(renderer=renderer).render(sample, "previews", max_size=512)
+   results = measure_dataset(sample, renderer=renderer)
+   results.to_csv("crello.csv")
+
+Each row in ``crello.csv`` includes the design ID and the index used in the preview filename. See :doc:`batch` for parallel processing and :doc:`analysis` for an analysis of the validation split.

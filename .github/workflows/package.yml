@@ -1,0 +1,68 @@
+name: Package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python -m pip install dist/*.whl
+      - name: Check installed files without loading patched Skia
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          from importlib.metadata import distribution
+          package = distribution("gd-renderer")
+          files = {str(path) for path in package.files}
+          assert {"gd_renderer/rendering/renderer.py", "gd_renderer/cli.py"} <= files
+          assert "gd_renderer/io/design.schema.json" in files
+          assert any(ep.name == "gd-render" and ep.value == "gd_renderer.cli:main"
+                     for ep in package.entry_points)
+          for filename in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
+              assert any(path.endswith("/licenses/" + filename) for path in files)
+          PY
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Skia runtime dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 fonts-dejavu-core libdeflate-dev
+      # Stock Skia lacks fractional line heights and exact paragraph line queries.
+      - run: python -m pip install pytest ".[crello]"
+      - run: gd-render --check
+      - name: Check formatting, lint and types
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        run: |
+          python -m pip install ruff==0.17.8 pyright==1.1.407
+          ruff format --check .
+          ruff check .
+          pyright
+      - run: >-
+          python -m pytest -q
+          -m "not patched_skia"
+      - name: Build and test native PNG codecs
+        if: matrix.python == '3.12'
+        run: |
+          python -m venv --system-site-packages .venv-codecs
+          source .venv-codecs/bin/activate
+          bash scripts/build_codecs.sh --decoder
+          python -c "from gd_renderer.io import png_encode, png_decode; assert png_encode.default_encoder() and png_decode.default_decoder()"
+          python -m pytest -q tests/test_png.py

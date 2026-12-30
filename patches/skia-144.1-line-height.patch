@@ -1,0 +1,7 @@
+--- a/modules/skparagraph/src/Run.h
++++ b/modules/skparagraph/src/Run.h
+@@ -480,3 +480,3 @@
+     SkScalar height() const {
+-        return ::round((double)fDescent - fAscent + fLeading);
++        return (double)fDescent - fAscent + fLeading;
+     }

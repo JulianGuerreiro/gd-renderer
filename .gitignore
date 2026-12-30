@@ -1,0 +1,27 @@
+# Python and native builds
+__pycache__/
+*.py[co]
+*.so
+*.egg-info/
+build/
+dist/
+wheels/
+
+# Local environments and caches
+.venv*/
+.env
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Fonts and Crello resources
+crello-fonts/
+crello-fonts.json
+fonts.pickle
+*.ttf
+*.otf
+*.ttc
+
+# Sphinx
+docs/_build/
+docs/reference/generated/

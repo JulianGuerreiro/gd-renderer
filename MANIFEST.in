@@ -1,0 +1,12 @@
+include CITATION.cff
+recursive-include native *.py *.cc *.c *.h
+recursive-include docs *.rst *.png *.inc
+include docs/conf.py docs/requirements.txt
+prune docs/_build
+prune docs/reference/generated
+recursive-include scripts *.py *.sh
+recursive-include tests *.py
+include patches/*.patch
+include docs/_static/branding.css
+recursive-include docs/examples *.py
+recursive-include docs/images *.svg

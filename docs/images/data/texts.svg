@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 338">
+<rect width="520" height="338" rx="12" fill="#f1f6f5"/>
+<g font-family="Arial,sans-serif" fill="#142f3d">
+<g font-weight="bold"><text x="22" y="36" text-anchor="start" font-size="22">Text elements per design</text></g>
+<path d="M54 282H496" stroke="#cadada"/>
+<text x="46" y="287" text-anchor="end" font-size="15">0</text>
+<path d="M54 230H496" stroke="#cadada"/>
+<text x="46" y="235" text-anchor="end" font-size="15">100</text>
+<path d="M54 178H496" stroke="#cadada"/>
+<text x="46" y="183" text-anchor="end" font-size="15">200</text>
+<path d="M54 126H496" stroke="#cadada"/>
+<text x="46" y="131" text-anchor="end" font-size="15">300</text>
+<path d="M54 74H496" stroke="#cadada"/>
+<text x="46" y="79" text-anchor="end" font-size="15">400</text>
+<text x="496" y="36" text-anchor="end" font-size="17">Designs</text>
+<rect x="54.00" y="269.52" width="26.62" height="12.48" fill="#087b74"/>
+<rect x="81.62" y="196.72" width="26.62" height="85.28" fill="#087b74"/>
+<rect x="109.25" y="83.36" width="26.62" height="198.64" fill="#087b74"/>
+<rect x="136.88" y="104.68" width="26.62" height="177.32" fill="#087b74"/>
+<rect x="164.50" y="116.64" width="26.62" height="165.36" fill="#087b74"/>
+<rect x="192.12" y="181.12" width="26.62" height="100.88" fill="#087b74"/>
+<rect x="219.75" y="220.12" width="26.62" height="61.88" fill="#087b74"/>
+<rect x="247.38" y="231.04" width="26.62" height="50.96" fill="#087b74"/>
+<rect x="275.00" y="255.48" width="26.62" height="26.52" fill="#087b74"/>
+<rect x="302.62" y="266.40" width="26.62" height="15.60" fill="#087b74"/>
+<rect x="330.25" y="264.32" width="26.62" height="17.68" fill="#087b74"/>
+<rect x="357.88" y="273.16" width="26.62" height="8.84" fill="#087b74"/>
+<rect x="385.50" y="277.32" width="26.62" height="4.68" fill="#087b74"/>
+<rect x="413.12" y="280.44" width="26.62" height="1.56" fill="#087b74"/>
+<rect x="440.75" y="279.92" width="26.62" height="2.08" fill="#087b74"/>
+<rect x="468.38" y="263.80" width="26.62" height="18.20" fill="#087b74"/>
+<text x="67.8125" y="308" text-anchor="middle" font-size="16">0</text>
+<text x="123.0625" y="308" text-anchor="middle" font-size="16">2</text>
+<text x="178.3125" y="308" text-anchor="middle" font-size="16">4</text>
+<text x="233.5625" y="308" text-anchor="middle" font-size="16">6</text>
+<text x="288.8125" y="308" text-anchor="middle" font-size="16">8</text>
+<text x="344.0625" y="308" text-anchor="middle" font-size="16">10</text>
+<text x="399.3125" y="308" text-anchor="middle" font-size="16">12</text>
+<text x="454.5625" y="308" text-anchor="middle" font-size="16">14</text>
+<text x="482.1875" y="308" text-anchor="middle" font-size="16">15+</text>
+</g></svg>
