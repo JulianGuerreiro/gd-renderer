@@ -24,18 +24,16 @@ The Crello benchmarks show how [worker count affects rendering time](https://jul
 
 ## Installation
 
-gd-renderer requires Python 3.12 or later. The [installation guide](https://julianguerreiro.github.io/gd-renderer/installation.html) covers system dependencies and virtual environment setup. The following commands install gd-renderer from source.
+gd-renderer is available on [PyPI](https://pypi.org/project/gd-renderer/) for Python 3.12 or later. The [installation guide](https://julianguerreiro.github.io/gd-renderer/installation.html) covers system dependencies and virtual environment setup.
 
 ```bash
-git clone https://github.com/JulianGuerreiro/gd-renderer.git
-cd gd-renderer
-python -m pip install .
+python -m pip install gd-renderer
 ```
 
-For [Crello](https://julianguerreiro.github.io/gd-renderer/guides/crello.html) support, the following command includes the optional dataset dependencies.
+For [Crello](https://julianguerreiro.github.io/gd-renderer/guides/crello.html) support, use the following command instead.
 
 ```bash
-python -m pip install '.[crello]'
+python -m pip install "gd-renderer[crello]"
 ```
 
 > [!WARNING]

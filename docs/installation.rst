@@ -27,18 +27,16 @@ Python 3.12 is available through the `macOS installer <https://www.python.org/do
 
    brew install python@3.12
 
-Install from source
--------------------
+Install from PyPI
+-----------------
 
-The following commands clone gd-renderer and install it in a virtual environment.
+The following commands create a virtual environment and install the latest release from `PyPI <https://pypi.org/project/gd-renderer/>`__.
 
 .. code-block:: bash
 
-   git clone https://github.com/JulianGuerreiro/gd-renderer.git
-   cd gd-renderer
    python3.12 -m venv .venv
    source .venv/bin/activate
-   python -m pip install .
+   python -m pip install gd-renderer
 
 In a new terminal, ``source .venv/bin/activate`` reactivates the environment from the same directory.
 
@@ -70,6 +68,17 @@ Rounded line heights and Skia PNG processing are the defaults. You can :doc:`ren
 Optional features
 -----------------
 
-* :doc:`/guides/crello` — The command ``python -m pip install '.[crello]'`` installs the dependencies for loading Crello designs and fonts.
+* :doc:`/guides/crello` — The command ``python -m pip install "gd-renderer[crello]"`` installs the dependencies for loading Crello designs and fonts.
 * :doc:`Patched Skia </guides/patched-skia>` — Preserves fractional line heights and identifies the final line of automatically wrapped text for overflow measurements.
 * :doc:`/guides/native-acceleration` — Optional PNG codecs can speed up batch processing.
+
+Install from source
+-------------------
+
+The repository includes the build scripts for patched Skia and the optional PNG codecs. To install the development version in an active virtual environment, you can clone the repository and install it locally.
+
+.. code-block:: bash
+
+   git clone https://github.com/JulianGuerreiro/gd-renderer.git
+   cd gd-renderer
+   python -m pip install .

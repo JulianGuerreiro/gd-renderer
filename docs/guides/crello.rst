@@ -6,11 +6,11 @@ Crello is a dataset of layered graphic design templates. The ``Crello`` adapter 
 Install the adapter
 -------------------
 
-The following command installs the optional dependencies for the `Crello v5 dataset <https://huggingface.co/datasets/cyberagent/crello/tree/5.0.0>`__ from the repository root.
+The following command installs the optional dependencies for the `Crello v5 dataset <https://huggingface.co/datasets/cyberagent/crello/tree/5.0.0>`__.
 
 .. code-block:: bash
 
-   python -m pip install '.[crello]'
+   python -m pip install "gd-renderer[crello]"
 
 The first dataset request can download several gigabytes, even for a small slice. Review the `dataset terms <https://huggingface.co/datasets/cyberagent/crello#licensing-information>`__ before working with the designs.
 
@@ -19,7 +19,7 @@ The first dataset request can download several gigabytes, even for a small slice
 Prepare the fonts
 -----------------
 
-The conversion script takes the downloaded `Crello v5 font archive <https://huggingface.co/datasets/cyberagent/crello/blob/5.0.0/resources/fonts.pickle>`__ and writes the converted fonts to a new directory. This step is only necessary once.
+The :download:`conversion script </../scripts/convert_crello_fonts.py>` takes the downloaded `Crello v5 font archive <https://huggingface.co/datasets/cyberagent/crello/blob/5.0.0/resources/fonts.pickle>`__ and writes the converted fonts to a new directory. The command below assumes that you saved the script in the current directory.
 
 .. warning::
 
@@ -27,7 +27,7 @@ The conversion script takes the downloaded `Crello v5 font archive <https://hugg
 
 .. code-block:: bash
 
-   python scripts/convert_crello_fonts.py /path/to/fonts.pickle ./crello-fonts
+   python convert_crello_fonts.py /path/to/fonts.pickle ./crello-fonts
 
 The font files and ``crello-fonts.json`` must remain together. Check the font licenses before redistributing them.
 
